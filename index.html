@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            background-color: #1e1e1e;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #333;
+            margin: 0 auto 1.5rem auto;
+            border: 3px solid #61dafb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #61dafb;
+        }
+
+        h1 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: #61dafb;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #bbbbbb;
+            font-size: 0.95rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .skill-tag {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #444;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .links a {
+            color: #121212;
+            background-color: #f0f0f0;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .links a:hover {
+            background-color: #61dafb;
+            transform: translateY(-2px);
+        }
+        
+        .links a.primary {
+            background-color: #61dafb;
+        }
+        
+        .links a.primary:hover {
+            background-color: #4fa8c7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="profile-pic">G</div>
+        
+        <h1>Guilherme</h1>
+        <h2>Full Stack & Mobile Web Developer</h2>
+        
+        <p>Desenvolvedor focado em criar soluções eficientes e escaláveis. Atuando diretamente de Colatina, ES - Brasil.</p>
+
+        <div class="skills">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">React Native</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">Spring Boot</span>
+        </div>
+
+        <div class="links">
+            <a href="#" class="primary" target="_blank">Acessar meu GitHub</a>
+            <a href="#" target="_blank">LinkedIn</a>
+            <a href="#" target="_blank">Entrar em contato</a>
+        </div>
+    </div>
+
+</body>
+</html>
