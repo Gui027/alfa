@@ -1,145 +1,1424 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio</title>
+  <head>
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", "866386106544390");
+      fbq("track", "PageView");
+    </script>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=866386106544390&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Código Alfa — Análise</title>
+    <link
+      rel="icon"
+      id="favicon"
+      type="image/png"
+      href="https://i.postimg.cc/8P4Zf0bZ/Chat-GPT-Image-23-de-jun-de-2026-13-51-57.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        /* Reset básico */
+      :root {
+        --bg: #0e0f12;
+        --surface: #16181d;
+        --surface-2: #1d2027;
+        --line: #2a2e37;
+        --ink: #f4f5f7;
+        --muted: #9aa0ab;
+        --amber: #f0a830;
+        --amber-deep: #c9871d;
+        --green: #1faa55;
+        --green-deep: #178544;
+        --red: #e0524d;
+        --maxw: 560px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Archivo", sans-serif;
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(14, 15, 18, 0.86);
+        backdrop-filter: blur(8px);
+        padding: 16px 0 14px;
+      }
+      .progress {
+        height: 6px;
+        background: var(--surface-2);
+        border-radius: 99px;
+        overflow: hidden;
+        max-width: var(--maxw);
+        margin: 0 auto;
+      }
+      .progress > i {
+        display: block;
+        height: 100%;
+        width: 8%;
+        background: linear-gradient(90deg, var(--amber), var(--amber-deep));
+        border-radius: 99px;
+        transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .back {
+        max-width: var(--maxw);
+        margin: 10px auto 0;
+        padding: 0 20px;
+        font-size: 13px;
+        color: var(--muted);
+        cursor: pointer;
+        display: none;
+        width: fit-content;
+        background: none;
+        border: none;
+        font-family: inherit;
+      }
+      .back.show {
+        display: block;
+      }
+
+      .screen {
+        display: none;
+        padding: 24px 0 56px;
+        animation: fade 0.5s ease both;
+      }
+      .screen.active {
+        display: block;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .screen,
+        .progress > i,
         * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+          animation: none !important;
+          transition: none !important;
         }
+      }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #f0f0f0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            text-align: center;
-            padding: 20px;
-        }
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 14px;
+      }
+      .q-title {
+        font-size: clamp(24px, 6vw, 32px);
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .q-sub {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 26px;
+      }
 
-        .container {
-            max-width: 600px;
-            width: 100%;
-            padding: 2.5rem 2rem;
-            background-color: #1e1e1e;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-        }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        text-align: left;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 16px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 15.5px;
+        font-weight: 600;
+        transition:
+          transform 0.15s ease,
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .opt:hover {
+        border-color: var(--amber);
+        background: var(--surface-2);
+      }
+      .opt:active {
+        transform: scale(0.985);
+      }
+      .opt .emoji {
+        font-size: 22px;
+        line-height: 1;
+      }
+      .opt .dot {
+        margin-left: auto;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        flex: none;
+      }
+      .opt small {
+        display: block;
+        font-weight: 500;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 2px;
+      }
 
-        .profile-pic {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background-color: #333;
-            margin: 0 auto 1.5rem auto;
-            border: 3px solid #61dafb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            color: #61dafb;
+      .opt-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .opt-card {
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          border-color 0.2s;
+        font-family: inherit;
+      }
+      .opt-card:hover {
+        border-color: var(--amber);
+        transform: translateY(-2px);
+      }
+      .opt-card img {
+        width: 100%;
+        aspect-ratio: 9/16;
+        object-fit: cover;
+        display: block;
+      }
+      .opt-card span {
+        display: block;
+        padding: 10px 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      @media (max-width: 420px) {
+        .opt-grid {
+          grid-template-columns: 1fr;
         }
+        .opt-card {
+          display: flex;
+          align-items: center;
+        }
+        .opt-card img {
+          width: 80px;
+          aspect-ratio: auto;
+          height: 80px;
+          object-fit: cover;
+          flex: none;
+        }
+        .opt-card span {
+          padding: 0 12px;
+        }
+      }
 
-        h1 {
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-            font-size: 1.8rem;
-        }
+      .ana-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .ana-bar {
+        height: 9px;
+        background: var(--surface-2);
+        border-radius: 99px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+      .ana-bar > i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #3a3f4a, #11131a);
+        border-radius: 99px;
+      }
+      .ana-text p {
+        color: var(--muted);
+        margin-bottom: 14px;
+        font-size: 15px;
+      }
+      .ana-text .chk {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        font-size: 14.5px;
+        color: var(--ink);
+      }
+      .ana-text .chk b {
+        color: var(--amber);
+      }
 
-        h2 {
-            font-size: 1.1rem;
-            color: #61dafb;
-            margin-bottom: 1.5rem;
-            font-weight: 500;
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        background: linear-gradient(180deg, var(--green), var(--green-deep));
+        color: #fff;
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: 0.01em;
+        border: none;
+        border-radius: 14px;
+        padding: 19px 20px;
+        cursor: pointer;
+        text-transform: uppercase;
+        box-shadow: 0 10px 24px -10px rgba(31, 170, 85, 0.7);
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.2s;
+        animation: pulse 2.6s ease-in-out infinite;
+        text-decoration: none;
+      }
+      .cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px -10px rgba(31, 170, 85, 0.85);
+      }
+      .cta:active {
+        transform: translateY(0) scale(0.99);
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
         }
+        50% {
+          transform: scale(1.018);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cta {
+          animation: none;
+        }
+      }
 
-        p {
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-            color: #bbbbbb;
-            font-size: 0.95rem;
-        }
+      /* sales */
+      .sale {
+        display: none;
+        padding: 34px 0 70px;
+        animation: fade 0.5s ease both;
+      }
+      .sale.active {
+        display: block;
+      }
+      .sale h2 {
+        font-size: clamp(22px, 5.6vw, 30px);
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
 
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin: 1.5rem 0;
-        }
+      .block {
+        border-radius: 14px;
+        padding: 18px;
+        margin: 16px 0;
+      }
+      .block.bad {
+        background: rgba(224, 82, 77, 0.08);
+        border: 1px solid rgba(224, 82, 77, 0.3);
+      }
+      .block.good {
+        background: rgba(31, 170, 85, 0.09);
+        border: 1px solid rgba(31, 170, 85, 0.32);
+      }
+      .block h3 {
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .block.bad h3 {
+        color: #ff8d88;
+      }
+      .block.good h3 {
+        color: #5fe18d;
+      }
+      .block p {
+        margin: 0;
+        font-size: 14px;
+        color: #cfd3da;
+      }
 
-        .skill-tag {
-            background-color: #2a2a2a;
-            color: #e0e0e0;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            border: 1px solid #444;
-        }
+      .video-wrap {
+        margin: 14px 0;
+      }
 
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 1.5rem;
-        }
+      .social-bar {
+        background: rgba(240, 168, 48, 0.07);
+        border: 1px solid rgba(240, 168, 48, 0.25);
+        border-radius: 12px;
+        padding: 12px 16px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin: 14px 0;
+        line-height: 1.6;
+      }
+      .social-bar strong {
+        color: var(--amber);
+      }
 
-        .links a {
-            color: #121212;
-            background-color: #f0f0f0;
-            text-decoration: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
+      .protocol-head {
+        color: var(--red);
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: clamp(18px, 4.5vw, 22px);
+        line-height: 1.3;
+        margin: 22px 0 18px;
+        text-align: center;
+      }
 
-        .links a:hover {
-            background-color: #61dafb;
-            transform: translateY(-2px);
-        }
-        
-        .links a.primary {
-            background-color: #61dafb;
-        }
-        
-        .links a.primary:hover {
-            background-color: #4fa8c7;
-        }
+      .mid-price {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px 20px;
+        text-align: center;
+        margin: 18px 0;
+      }
+      .mid-price .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(240, 168, 48, 0.15);
+        color: var(--amber);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 7px 14px;
+        border-radius: 99px;
+        margin-bottom: 14px;
+      }
+      .mid-price .old {
+        color: var(--muted);
+        text-decoration: line-through;
+        font-size: 16px;
+      }
+      .mid-price .now {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 52px;
+        line-height: 1;
+        margin: 4px 0 6px;
+      }
+      .mid-price .now sup {
+        font-size: 24px;
+        vertical-align: super;
+      }
+      .mid-price .terms {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+
+      .trust-list {
+        margin: 14px 0 18px;
+      }
+      .trust-item {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .trust-item .ico {
+        flex: none;
+      }
+
+      .learn {
+        list-style: none;
+        margin: 14px 0;
+      }
+      .learn li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      .learn li::before {
+        content: "✓";
+        color: var(--amber);
+        font-weight: 800;
+        flex: none;
+      }
+
+      /* carousel */
+      .carousel {
+        overflow: hidden;
+        position: relative;
+        border-radius: 14px;
+        margin: 16px 0;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .carousel-track {
+        display: flex;
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+      }
+      .carousel-slide {
+        min-width: 100%;
+        line-height: 0;
+      }
+      .carousel-slide img {
+        width: 100%;
+        border-radius: 14px;
+        display: block;
+        pointer-events: none;
+        draggable: false;
+      }
+      .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .cdot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--line);
+        cursor: pointer;
+        transition: background 0.2s;
+        border: none;
+        padding: 0;
+      }
+      .cdot.active {
+        background: var(--green);
+      }
+
+      .ela-text {
+        text-align: center;
+        margin: 28px 0;
+        padding: 0 4px;
+      }
+      .ela-text .ela-muted {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+      .ela-text .ela-strong {
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.4;
+      }
+      .ela-text .ela-strong em {
+        color: var(--green);
+        font-style: normal;
+      }
+
+      .bonus {
+        background: rgba(31, 170, 85, 0.07);
+        border: 1px solid rgba(31, 170, 85, 0.3);
+        border-radius: 14px;
+        padding: 20px;
+        margin: 18px 0;
+      }
+      .bonus h3 {
+        text-align: center;
+        font-size: 16px;
+        margin-bottom: 14px;
+        color: #5fe18d;
+      }
+      .bonus b {
+        display: block;
+        margin: 14px 0 6px;
+        font-size: 14.5px;
+        color: var(--ink);
+      }
+      .bonus ol {
+        margin-left: 18px;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .seal-wrap {
+        text-align: center;
+        margin: 32px 0 20px;
+      }
+      .seal-coin {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 0deg,
+          #f0a830,
+          #f5c842 25%,
+          #c9871d 50%,
+          #f5c842 75%,
+          #f0a830
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        box-shadow:
+          0 0 0 6px rgba(240, 168, 48, 0.22),
+          0 8px 30px rgba(0, 0, 0, 0.5);
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        color: #1a1205;
+        text-align: center;
+        gap: 1px;
+        padding: 12px;
+      }
+      .seal-coin .sc-top {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        line-height: 1.3;
+      }
+      .seal-coin .sc-num {
+        font-size: 44px;
+        line-height: 1;
+      }
+      .seal-coin .sc-dias {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .seal-coin .sc-bot {
+        font-size: 8px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        line-height: 1.4;
+        margin-top: 2px;
+      }
+
+      .guarantee-box {
+        background: rgba(31, 170, 85, 0.08);
+        border: 1px solid rgba(31, 170, 85, 0.3);
+        border-radius: 14px;
+        padding: 20px;
+        margin: 0 0 20px;
+      }
+      .guarantee-box h3 {
+        color: #5fe18d;
+        font-size: 18px;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+      .guarantee-box p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 10px;
+        line-height: 1.55;
+      }
+      .guarantee-box p strong {
+        color: var(--ink);
+      }
+      .guarantee-box .final {
+        font-weight: 700;
+        color: var(--ink);
+        font-size: 14.5px;
+        margin-bottom: 0;
+      }
+
+      .final-price {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .fp-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .fp-name {
+        font-family: "Archivo", sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .fp-detail {
+        text-align: right;
+      }
+      .fp-tag {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .fp-price {
+        display: block;
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+        font-size: 26px;
+      }
+      .fp-install {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .small-disc {
+        font-size: 11.5px;
+        color: #6a7080;
+        text-align: center;
+        margin-top: 16px;
+        line-height: 1.45;
+      }
+      .footnote {
+        text-align: center;
+        color: #5a606c;
+        font-size: 12px;
+        margin-top: 20px;
+        padding-bottom: 20px;
+      }
+      .gap {
+        margin-top: 16px;
+      }
+      .gap2 {
+        margin-top: 24px;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="progress"><i id="bar"></i></div>
+    </div>
+    <button class="back" id="backBtn">← voltar</button>
 
-    <div class="container">
-        <div class="profile-pic">G</div>
-        
-        <h1>Guilherme</h1>
-        <h2>Full Stack & Mobile Web Developer</h2>
-        
-        <p>Desenvolvedor focado em criar soluções eficientes e escaláveis. Atuando diretamente de Colatina, ES - Brasil.</p>
+    <div class="wrap">
+      <!-- 0 — hook -->
+      <section class="screen active" data-step>
+        <div class="eyebrow">Análise gratuita · 1 minuto</div>
+        <h1 class="q-title" style="color: var(--red)">
+          Terminou e não consegue tirar ela da cabeça?
+        </h1>
+        <p class="q-sub">
+          Antes de mandar mais uma mensagem ou de ficar mais um dia sem saber o
+          que fazer, faça este teste rápido. No fim, você vê em que situação
+          está e qual é o próximo passo certo.
+        </p>
+        <button class="cta" data-next>Descobrir se ainda tenho chance →</button>
+      </section>
 
-        <div class="skills">
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">React Native</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">Spring Boot</span>
+      <!-- 1 — idade -->
+      <section class="screen" data-step>
+        <h2 class="q-title">
+          Pra personalizar sua análise, me conta o seu perfil.
+        </h2>
+        <p class="q-sub">Quantos anos você tem?</p>
+        <button class="opt" data-next>
+          <span>18–25 anos</span><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span>26–35 anos</span><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span>Acima de 36 anos</span><i class="dot"></i>
+        </button>
+      </section>
+
+      <!-- 2 — tempo -->
+      <section class="screen" data-step>
+        <h2 class="q-title">Há quanto tempo vocês terminaram?</h2>
+        <button class="opt" data-next>
+          <span class="emoji">🥺</span
+          ><span
+            >Menos de 30 dias <small>a dor ainda é muito fresca</small></span
+          ><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span class="emoji">😢</span
+          ><span
+            >Entre 1 e 3 meses
+            <small>ainda penso nela com frequência</small></span
+          ><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span class="emoji">💔</span
+          ><span
+            >Mais de 3 meses <small>mas ainda não segui em frente</small></span
+          ><i class="dot"></i>
+        </button>
+      </section>
+
+      <!-- 3 — tempo gasto -->
+      <section class="screen" data-step>
+        <h2 class="q-title">
+          Desde o término, como você tem passado a maior parte do tempo?
+        </h2>
+        <button class="opt" data-next>
+          <span class="emoji">🏠</span><span>Em casa, sem vontade de sair</span
+          ><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span class="emoji">🍻</span
+          ><span>Tentando sair pra distrair, mas não funciona</span
+          ><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span class="emoji">💪</span
+          ><span>Focado em mim, tentando melhorar</span><i class="dot"></i>
+        </button>
+      </section>
+
+      <!-- 4 — contato -->
+      <section class="screen" data-step>
+        <h2 class="q-title">
+          Você tem tentado contato com ela desde o término?
+        </h2>
+        <button class="opt" data-next>
+          <span class="emoji">😟</span
+          ><span>Sim, com frequência — mando mensagem quase todo dia</span
+          ><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span class="emoji">😥</span
+          ><span>Às vezes, e fico na dúvida se devo ou não</span
+          ><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span class="emoji">🙂</span
+          ><span>Não, estou tentando respeitar o espaço dela</span
+          ><i class="dot"></i>
+        </button>
+      </section>
+
+      <!-- 5 — reação dela -->
+      <section class="screen" data-step>
+        <h2 class="q-title">Quando você entra em contato, como ela reage?</h2>
+        <p class="q-sub">Escolha a opção mais parecida com a sua situação.</p>
+        <div class="opt-grid">
+          <button class="opt-card" data-next>
+            <img
+              src="https://i.postimg.cc/QMsvZTS0/quiz01.jpg"
+              alt="Responde fria e distante"
+            /><span>Responde, mas fria e distante</span>
+          </button>
+          <button class="opt-card" data-next>
+            <img
+              src="https://i.postimg.cc/8cqnKJj0/quiz02.jpg"
+              alt="Me ignora"
+            /><span>Me ignora ou responde com desprezo</span>
+          </button>
+          <button class="opt-card" data-next>
+            <img
+              src="https://i.postimg.cc/MpJF1BkX/quiz03.jpg"
+              alt="Me bloqueou"
+            /><span>Me bloqueou, não consigo nem falar</span>
+          </button>
         </div>
+      </section>
 
-        <div class="links">
-            <a href="#" class="primary" target="_blank">Acessar meu GitHub</a>
-            <a href="#" target="_blank">LinkedIn</a>
-            <a href="#" target="_blank">Entrar em contato</a>
+      <!-- 6 — vida dela -->
+      <section class="screen" data-step>
+        <h2 class="q-title">O que você sabe sobre a vida dela hoje?</h2>
+        <button class="opt" data-next>
+          <span class="emoji">😞</span
+          ><span>Seguiu a vida, parece bem — e isso me machuca</span
+          ><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span class="emoji">💔</span
+          ><span>Já está se relacionando com outra pessoa</span
+          ><i class="dot"></i>
+        </button>
+        <button class="opt" data-next>
+          <span class="emoji">🤔</span
+          ><span>Não sei nada, e a incerteza é o que mais dói</span
+          ><i class="dot"></i>
+        </button>
+      </section>
+
+      <!-- 7 — analyzing -->
+      <section class="screen" data-step data-analyze>
+        <div class="ana-head">
+          <span>⏳ Analisando suas respostas...</span
+          ><span id="anaPct">0%</span>
         </div>
+        <div class="ana-bar"><i id="anaBar"></i></div>
+        <div class="ana-text">
+          <p style="color: var(--ink); font-weight: 600">
+            Você não está sozinho nisso.
+          </p>
+          <p>
+            Enquanto processamos suas respostas, saiba que a maioria dos homens
+            que chegam aqui:
+          </p>
+          <div class="chk">
+            <b>✔</b
+            ><span>Ficou em casa, sem conseguir se distrair de verdade.</span>
+          </div>
+          <div class="chk">
+            <b>✔</b
+            ><span
+              >Ficou na dúvida se devia ou não mandar mensagem — todo santo
+              dia.</span
+            >
+          </div>
+          <p style="margin-top: 14px">
+            Se você se identificou com pelo menos uma dessas situações, o que
+            vem a seguir é exatamente pra você.
+          </p>
+        </div>
+        <div id="anaDone" style="display: none">
+          <button class="cta" data-show-sale>
+            Ver minha análise completa →
+          </button>
+        </div>
+      </section>
     </div>
 
-</body>
+    <!-- ============ SALES PAGE ============ -->
+    <div class="wrap">
+      <section class="sale" id="salePage">
+        <h2 style="text-align: center">
+          Sua análise está pronta e ela revela algo importante.
+        </h2>
+        <p
+          style="
+            color: var(--red);
+            font-weight: 700;
+            font-size: 15px;
+            margin: 8px 0 18px;
+            text-align: center;
+          "
+        >
+          A boa notícia: você ainda tem chance. A má notícia: ela está
+          diminuindo a cada dia que passa sem a estratégia certa.
+        </p>
+
+        <div class="video-wrap">
+          <div style="padding: 142.86% 0 0 0; position: relative">
+            <iframe
+              src="https://player.vimeo.com/video/1204158870?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              frameborder="0"
+              allow="
+                autoplay;
+                fullscreen;
+                picture-in-picture;
+                clipboard-write;
+                encrypted-media;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+              "
+              title="VSL"
+            ></iframe>
+          </div>
+        </div>
+
+        <button class="cta" data-show-step2>
+          Quero aplicar o método agora →
+        </button>
+
+        <div class="block bad" style="margin-top: 18px">
+          <h3>❌ O que sua abordagem atual está causando nela:</h3>
+          <p>
+            Quanto mais você tenta, mais ela se afasta. Isso não é rejeição — é
+            o padrão emocional feminino reagindo a uma abordagem errada.
+          </p>
+        </div>
+        <div class="block good">
+          <h3>✅ O que muda quando você aplica o método certo:</h3>
+          <p>
+            Em vez de correr atrás, você se posiciona para ela vir até você.
+            Isso é possível em até 14 dias — mesmo que hoje ela esteja fria,
+            distante ou com outra pessoa.
+          </p>
+        </div>
+
+        <button class="cta" data-show-step2>
+          Quero aplicar o método agora →
+        </button>
+
+        <div class="social-bar gap">
+          <strong>⚠ Mais de 14.000 homens já usaram esse método</strong
+          ><br />Resultado médio em 14 dias · Garantia de 7 dias
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SALES STEP 2 ============ -->
+    <div class="wrap">
+      <section class="sale" id="saleStep2">
+        <!-- offer -->
+        <a
+          class="cta"
+          href="https://pay.kiwify.com.br/bgRdMxV"
+          target="_blank"
+          style="margin-top: 24px"
+          >Quero ela de volta — acessar o Código Alfa →</a
+        >
+
+        <p class="protocol-head">
+          O Código Alfa — O protocolo que inverte o afastamento emocional dela
+          em até 14 dias.<br />Sem mandar mensagem desesperada. Sem implorar.
+          Sem se humilhar. Você vai fazer ela tomar a iniciativa de voltar.
+        </p>
+
+        <div class="mid-price">
+          <span class="tag">⏱ Oferta por tempo limitado</span>
+          <div class="old">R$ 197</div>
+          <div class="now">
+            <sup>R$</sup> 19<span style="font-size: 28px">,90</span>
+          </div>
+          <div class="terms" style="margin-top: 6px">
+            Acesso Imediato · Pagamento Único · Garantia de 7 dias
+          </div>
+        </div>
+
+        <div class="trust-list">
+          <div class="trust-item">
+            <span class="ico">✓</span
+            ><span>Mais de 8.000 homens já aplicaram esse método</span>
+          </div>
+          <div class="trust-item">
+            <span class="ico">🔒</span
+            ><span>Garantia incondicional de 7 dias</span>
+          </div>
+          <div class="trust-item">
+            <span class="ico">💸</span
+            ><span
+              >Se não perceber resultado, devolvemos 100% do valor. Sem
+              perguntas.</span
+            >
+          </div>
+        </div>
+
+        <a class="cta" href="https://pay.kiwify.com.br/bgRdMxV" target="_blank"
+          >Quero ela de volta — acessar o Código Alfa →</a
+        >
+
+        <!-- video relatos -->
+        <div class="video-wrap gap2">
+          <div style="padding: 176.47% 0 0 0; position: relative">
+            <iframe
+              src="https://player.vimeo.com/video/1204158201?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              frameborder="0"
+              allow="
+                autoplay;
+                fullscreen;
+                picture-in-picture;
+                clipboard-write;
+                encrypted-media;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+              "
+              title="relato01video"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- learn -->
+        <h2 style="font-size: 20px; margin: 26px 0 10px">
+          Você vai aprender a:
+        </h2>
+        <ul class="learn">
+          <li>
+            Os 5 gatilhos psicológicos que ativam atração mesmo quando ela está
+            fria ou com outra pessoa
+          </li>
+          <li>
+            O protocolo exato de reaproximação — quando, como e o que dizer para
+            ela tomar a iniciativa
+          </li>
+          <li>
+            Mensagens prontas e testadas que geram resposta emocional sem
+            parecer forçado
+          </li>
+          <li>
+            O mapa emocional feminino — por que ela age de um jeito e sente de
+            outro
+          </li>
+        </ul>
+
+        <a class="cta" href="https://pay.kiwify.com.br/bgRdMxV" target="_blank"
+          >Quero ela de volta — acessar o Código Alfa →</a
+        >
+
+        <!-- image carousel -->
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide">
+              <img
+                src="https://i.postimg.cc/qqZ1tt8L/relatoimagem02.png"
+                alt="Relato de aluno"
+              />
+            </div>
+            <div class="carousel-slide">
+              <img
+                src="https://i.postimg.cc/j2kMWWz9/relato01.png"
+                alt="Relato de aluno"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="carousel-dots">
+          <button
+            class="cdot active"
+            data-idx="0"
+            aria-label="Slide 1"
+          ></button>
+          <button class="cdot" data-idx="1" aria-label="Slide 2"></button>
+        </div>
+
+        <div class="video-wrap gap">
+          <div style="padding: 176.47% 0 0 0; position: relative">
+            <iframe
+              src="https://player.vimeo.com/video/1204157338?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              frameborder="0"
+              allow="
+                autoplay;
+                fullscreen;
+                picture-in-picture;
+                clipboard-write;
+                encrypted-media;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+              "
+              title="relato02video"
+            ></iframe>
+          </div>
+        </div>
+
+        <a
+          class="cta"
+          href="https://pay.kiwify.com.br/bgRdMxV"
+          target="_blank"
+          style="margin-top: 18px"
+          >Quero ela de volta — acessar o Código Alfa →</a
+        >
+
+        <!-- ela te deixou -->
+        <div class="ela-text">
+          <p class="ela-muted">
+            Ela te deixou achando que você iria se perder.
+          </p>
+          <p class="ela-strong">
+            Mas o que <em>vai mexer com ela</em> é te ver crescendo, desejado, e
+            inacessível.
+          </p>
+        </div>
+
+        <!-- bonus -->
+        <div class="bonus">
+          <h3>🎁 🎁 Bônus Exclusivos 🎁 🎁</h3>
+          <b>Manual da Comunicação Secreta</b>
+          <ol>
+            <li>O que dizer e o que não dizer para não matar a atração</li>
+            <li>Frases estratégicas para cada fase emocional dela</li>
+            <li>Mensagens prontas para reaproximação</li>
+          </ol>
+          <b>Primeiras Conversas</b>
+          <ol>
+            <li>Mensagens de gatilho de saudade</li>
+            <li>Mensagens de ativação de curiosidade</li>
+            <li>Instruções claras de quando e como usar</li>
+          </ol>
+        </div>
+
+        <!-- guarantee seal -->
+        <div class="seal-wrap">
+          <div class="seal-coin">
+            <span class="sc-top">Satisfação<br />Garantida</span>
+            <span class="sc-num">7</span>
+            <span class="sc-dias">Dias</span>
+            <span class="sc-bot">Seu dinheiro<br />de volta</span>
+          </div>
+        </div>
+
+        <!-- guarantee text -->
+        <div class="guarantee-box">
+          <h3>🔒 Garantia</h3>
+          <p>
+            Garantia de 7 dias. Se você aplicar e não perceber nenhuma mudança
+            na reação dela, devolvemos
+            <strong>100% do valor. Sem perguntas.</strong>
+          </p>
+          <p>
+            Se você não sentir sua própria evolução,
+            <strong>devolvemos 100% do seu dinheiro.</strong>
+          </p>
+          <p class="final">Simples assim. Você não corre risco.</p>
+        </div>
+
+        <!-- final price -->
+        <div class="final-price">
+          <div class="fp-row">
+            <span class="fp-name">Código Alfa™</span>
+            <div class="fp-detail">
+              <span class="fp-tag">Oferta Única</span>
+              <span class="fp-price">R$ 19,90</span>
+              <span class="fp-install">À vista ou 12x</span>
+            </div>
+          </div>
+          <a
+            class="cta"
+            href="https://pay.kiwify.com.br/bgRdMxV"
+            target="_blank"
+            >Acessar o Código Alfa por R$ 19,90</a
+          >
+        </div>
+
+        <!-- <p class="small-disc">Conteúdo educativo sobre relacionamentos. Não há garantia de que qualquer pessoa específica reate o relacionamento — o método trabalha a sua postura e comunicação. Resultados variam de pessoa pra pessoa.</p> -->
+        <div class="footnote">© 2026 · Código Alfa</div>
+      </section>
+    </div>
+
+    <script>
+      // quiz
+      const steps = [...document.querySelectorAll("[data-step]")];
+      const bar = document.getElementById("bar");
+      const backBtn = document.getElementById("backBtn");
+      let i = 0;
+
+      function render() {
+        steps.forEach((s, idx) => s.classList.toggle("active", idx === i));
+        bar.style.width =
+          Math.max(8, Math.round((i / (steps.length - 1)) * 100)) + "%";
+        backBtn.classList.toggle("show", i > 0);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (steps[i].hasAttribute("data-analyze")) runAnalyze();
+      }
+      document.querySelectorAll("[data-next]").forEach((b) =>
+        b.addEventListener("click", () => {
+          if (i < steps.length - 1) {
+            i++;
+            render();
+          }
+        }),
+      );
+      backBtn.addEventListener("click", () => {
+        if (i > 0) {
+          i--;
+          render();
+        }
+      });
+
+      let anaRan = false;
+      function runAnalyze() {
+        if (anaRan) return;
+        anaRan = true;
+        const pct = document.getElementById("anaPct"),
+          abar = document.getElementById("anaBar"),
+          done = document.getElementById("anaDone");
+        let v = 0;
+        const t = setInterval(() => {
+          v += Math.random() * 9 + 3;
+          if (v >= 100) {
+            v = 100;
+            clearInterval(t);
+            done.style.display = "block";
+          }
+          pct.textContent = Math.round(v) + "%";
+          abar.style.width = v + "%";
+        }, 130);
+      }
+
+      document.querySelectorAll("[data-show-step2]").forEach((b) =>
+        b.addEventListener("click", () => {
+          document.getElementById("salePage").style.display = "none";
+          document.getElementById("saleStep2").classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }),
+      );
+
+      document
+        .querySelector("[data-show-sale]")
+        .addEventListener("click", () => {
+          document
+            .querySelectorAll(".topbar,.back,.screen")
+            .forEach((el) => (el.style.display = "none"));
+          document.getElementById("salePage").classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+      // carousel
+      (function () {
+        const track = document.getElementById("carouselTrack");
+        const dots = [...document.querySelectorAll(".cdot")];
+        const total = dots.length;
+        let cur = 0,
+          startX = 0,
+          dragDelta = 0,
+          dragging = false;
+
+        function goTo(n) {
+          cur = Math.max(0, Math.min(n, total - 1));
+          track.style.transform = "translateX(" + -cur * 100 + "%)";
+          dots.forEach((d, i) => d.classList.toggle("active", i === cur));
+        }
+        dots.forEach((d) =>
+          d.addEventListener("click", () => goTo(+d.dataset.idx)),
+        );
+
+        function onStart(x) {
+          startX = x;
+          dragging = true;
+          track.style.transition = "none";
+        }
+        function onMove(x) {
+          if (!dragging) return;
+          dragDelta = x - startX;
+          track.style.transform =
+            "translateX(calc(" + -cur * 100 + "% + " + dragDelta + "px))";
+        }
+        function onEnd() {
+          if (!dragging) return;
+          dragging = false;
+          track.style.transition = "";
+          goTo(
+            Math.abs(dragDelta) > 50
+              ? dragDelta < 0
+                ? cur + 1
+                : cur - 1
+              : cur,
+          );
+          dragDelta = 0;
+        }
+
+        track.addEventListener(
+          "touchstart",
+          (e) => onStart(e.touches[0].clientX),
+          { passive: true },
+        );
+        track.addEventListener(
+          "touchmove",
+          (e) => onMove(e.touches[0].clientX),
+          { passive: true },
+        );
+        track.addEventListener("touchend", onEnd);
+        track.addEventListener("mousedown", (e) => onStart(e.clientX));
+        window.addEventListener("mousemove", (e) => onMove(e.clientX));
+        window.addEventListener("mouseup", onEnd);
+      })();
+
+      render();
+    </script>
+    <script src="https://player.vimeo.com/api/player.js"></script>
+    <script>
+      (function () {
+        var img = new Image();
+        img.crossOrigin = "anonymous";
+        img.src =
+          "https://i.postimg.cc/8P4Zf0bZ/Chat-GPT-Image-23-de-jun-de-2026-13-51-57.png";
+        img.onload = function () {
+          var c = document.createElement("canvas");
+          c.width = c.height = 64;
+          var ctx = c.getContext("2d");
+          ctx.beginPath();
+          ctx.arc(32, 32, 32, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(img, 0, 0, 64, 64);
+          var link = document.getElementById("favicon");
+          link.href = c.toDataURL("image/png");
+        };
+      })();
+    </script>
+  </body>
 </html>
